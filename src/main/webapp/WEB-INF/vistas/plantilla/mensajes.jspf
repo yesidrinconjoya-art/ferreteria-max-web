@@ -1,0 +1,18 @@
+<%-- Fragmento incluido de forma estatica con la directiva <%@ include %>.
+     Muestra el mensaje de exito guardado en la sesion (y lo borra)
+     y el mensaje de error de validacion enviado en el request. --%>
+<%
+    Object mensajeSesion = session.getAttribute("mensaje");
+    if (mensajeSesion != null) {
+        session.removeAttribute("mensaje");
+%>
+    <div class="alerta alerta-exito"><%= HtmlUtil.escapar(mensajeSesion) %></div>
+<%
+    }
+    Object mensajeError = request.getAttribute("error");
+    if (mensajeError != null) {
+%>
+    <div class="alerta alerta-error"><%= HtmlUtil.escapar(mensajeError) %></div>
+<%
+    }
+%>
